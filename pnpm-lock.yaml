@@ -11,6 +11,9 @@ importers:
       '@types/bun':
         specifier: latest
         version: 1.5.0
+      '@types/node':
+        specifier: ^26.6.12
+        version: 26.6.12
 
 packages:
 
