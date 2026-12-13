@@ -12,6 +12,11 @@ rl.prompt();
 for await (const line of rl) {
   const command = line.trim();
 
+  if (command === "exit") {
+    rl.close();
+    break;
+  }
+
   // prettier-ignore
   if (command)
     console.log(`${command}: command not found`);
