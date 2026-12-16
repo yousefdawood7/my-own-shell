@@ -10,15 +10,27 @@ const rl = createInterface({
 rl.prompt();
 
 for await (const line of rl) {
-  const command = line.trim();
+  let command = line.trim();
 
   if (command === "exit") {
     rl.close();
     break;
   }
 
-  // prettier-ignore
-  if (command)
-    console.log(`${command}: command not found`);
+  let args = command.split(/\s+/);
+  [command, ...args] = args;
+
+  switch (command) {
+    case "echo":
+      console.log(args.join(" "));
+      break;
+
+    case "":
+      break;
+
+    default:
+      console.log(`${command}: command not found`);
+  }
+
   rl.prompt();
 }
