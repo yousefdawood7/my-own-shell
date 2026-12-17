@@ -17,15 +17,12 @@ for await (const line of rl) {
     break;
   }
 
-  let args = command.split(/\s+/);
-  [command, ...args] = args;
-
-  switch (command) {
-    case "echo":
-      console.log(args.join(" "));
+  switch (true) {
+    case command.startsWith("echo "):
+      console.log(command.slice(5));
       break;
 
-    case "":
+    case command === "":
       break;
 
     default:
